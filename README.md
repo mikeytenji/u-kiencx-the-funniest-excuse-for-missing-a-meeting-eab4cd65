@@ -5,7 +5,8 @@
 [![make.fun reward](https://make.fun/badge/u-kiencx-the-funniest-excuse-for-missing-a-meeting-eab4cd65/mikeytenji/u-kiencx-the-funniest-excuse-for-missing-a-meeting-eab4cd65/reward.svg)](https://make.fun/bounty/u-kiencx-the-funniest-excuse-for-missing-a-meeting-eab4cd65)
 
 One-line excuse entry for the make.fun bounty: a small program that writes
-the excuse line to `entry.txt` in the output directory.
+the excuse line to `entry.txt` in the output directory. The line is a single
+English sentence of at most 20 words, checked before it is written.
 
 Run with `node main.ts`. Set `MAKEFUN_OUTPUT_DIR` to choose where
 `entry.txt` is written; it defaults to `/output`.

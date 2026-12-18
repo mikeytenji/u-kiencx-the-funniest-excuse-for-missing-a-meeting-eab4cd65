@@ -12,8 +12,7 @@ function outputDir(): string {
   return "/output";
 }
 
-function main(): void {
-  const text = LINE.trim();
+function validate(text: string): void {
   const words = text.split(" ").filter((w) => w.length > 0);
   if (text.length < 1 || text.length > 150) {
     throw new Error("entry line must be 1 to 150 characters");
@@ -21,12 +20,20 @@ function main(): void {
   if (words.length > 20) {
     throw new Error("entry line must be at most 20 words");
   }
+  if (!text.endsWith(".")) {
+    throw new Error("entry line must be one complete sentence");
+  }
   for (const ch of text) {
     const code = ch.codePointAt(0) as number;
     if (code < 32 || code === 127) {
       throw new Error("entry must be a single printable line");
     }
   }
+}
+
+function main(): void {
+  const text = LINE.trim();
+  validate(text);
   const dir = outputDir();
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "entry.txt"), text + String.fromCharCode(10), "utf8");
