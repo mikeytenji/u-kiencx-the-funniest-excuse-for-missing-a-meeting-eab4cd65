@@ -23,6 +23,12 @@ function validate(text: string): void {
   if (!text.endsWith(".")) {
     throw new Error("entry line must be one complete sentence");
   }
+  if (text.includes("  ")) {
+    throw new Error("entry line must not contain double spaces");
+  }
+  if (text.includes("!") || text.includes("?")) {
+    throw new Error("entry line must be one declarative sentence");
+  }
   for (const ch of text) {
     const code = ch.codePointAt(0) as number;
     if (code < 32 || code === 127) {
