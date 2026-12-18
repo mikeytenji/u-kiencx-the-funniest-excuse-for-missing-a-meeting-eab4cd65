@@ -7,8 +7,9 @@
 One-line excuse entry for the make.fun bounty: a small program that writes
 the excuse line to `entry.txt` in the output directory. The line is a single
 English sentence of at most 20 words, checked before it is written. The
-checker also rejects double spaces and exclamation or question marks, so
-the entry stays one clean declarative sentence.
+checker also rejects a lowercase first letter, double spaces, and
+exclamation or question marks, so the entry stays one clean declarative
+sentence that starts with a capital.
 
 Run with `node main.ts`. Set `MAKEFUN_OUTPUT_DIR` to choose where
 `entry.txt` is written; it defaults to `/output`.

@@ -23,6 +23,10 @@ function validate(text: string): void {
   if (!text.endsWith(".")) {
     throw new Error("entry line must be one complete sentence");
   }
+  const first = text.charAt(0);
+  if (first !== first.toUpperCase()) {
+    throw new Error("entry line must start with a capital letter");
+  }
   if (text.includes("  ")) {
     throw new Error("entry line must not contain double spaces");
   }
